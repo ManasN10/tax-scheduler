@@ -1,0 +1,31 @@
+name: tax-scheduler
+
+x-postgres: &postgres
+  image: postgres:18
+  # Two people moving bookings into one slot can wait on each other. End that wait quickly.
+  command: ["postgres", "-c", "max_connections=200", "-c", "deadlock_timeout=100ms"]
+  environment:
+    POSTGRES_USER: clinic
+    POSTGRES_PASSWORD: clinic
+    POSTGRES_DB: clinic
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U clinic -d clinic -h 127.0.0.1"]
+    interval: 1s
+    timeout: 3s
+    retries: 60
+
+services:
+  db:
+    <<: *postgres
+    ports: ["127.0.0.1:${DB_PORT:-22132}:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+
+  # Tests get their own server. It lives in memory, so every run starts from new, empty
+  # databases, nothing has to be cleaned up, and tests can't touch the demo data.
+  scratch:
+    <<: *postgres
+    ports: ["127.0.0.1:${SCRATCH_PORT:-22133}:5432"]
+    tmpfs: ["/var/lib/postgresql"]
+
+volumes:
+  db:

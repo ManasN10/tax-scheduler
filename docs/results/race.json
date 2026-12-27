@@ -1,0 +1,12 @@
+{
+  "made_by": {
+    "command": "make race-test",
+    "commit": "",
+    "date": "2026-12-27"
+  },
+  "rounds": 20,
+  "parallel": 100,
+  "good_rounds": 20,
+  "bookings_in_database": 20,
+  "p95_ms": 601
+}
