@@ -8,7 +8,7 @@ To resume: run `make setup`, then continue at the first unchecked box.
   - [x] Schema with the overlap rule
   - [x] Booking, moving and cancelling, with 409 and 412 replies
   - [x] Race test, 20 rounds of 100
-- [ ] **M1 Queue** (AC5): check-in, next person, live updates
+- [x] **M1 Queue** (AC5): check-in, next person, live updates
 - [ ] **M2 Solver** (AC2, AC3): model, separate checker, explanations
 - [ ] **M3 Screens** (AC6, AC7): week grid, check-in, preparer, sample clinic
 - [ ] **M4 Simulation** (AC4): 200 days, three policies, report
