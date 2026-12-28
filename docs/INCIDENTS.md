@@ -33,3 +33,11 @@ Real failures found while building, and the test that now catches each one.
 **Fix.** The status returned by `solve()` is passed in.
 
 **Caught by.** Every test in `api/tests/test_solver.py`.
+
+## 5. The accessibility scan sometimes ran too early
+
+**What happened.** One release check failed because the scan started before the week screen had appeared. The same scan had passed several times before.
+
+**Fix.** Each scan first waits for that screen's own heading.
+
+**Caught by.** `make release-check`. The scan then passed 8 times in a row.
