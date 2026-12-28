@@ -1,12 +1,12 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import AwareDatetime
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import Range
 
-from app.auth import Staff
+from app.auth import Coordinator, Staff
 from app.db import Db
 from app.models import Assignment, Shift
-from app.schemas import AssignedOut, ShiftOut
+from app.schemas import AssignedOut, Problem, ShiftOut, ShiftPatch
 
 router = APIRouter(prefix="/shifts", tags=["schedule"])
 
@@ -35,3 +35,14 @@ def list_shifts(
         )
         for s in shifts
     ]
+
+
+@router.patch("/{id}", status_code=204, responses={404: {"model": Problem}})
+def change_seats(db: Db, _: Coordinator, id: int, patch: ShiftPatch) -> None:
+    """Ask for more or fewer people on a shift."""
+    changed = db.scalar(
+        update(Shift).where(Shift.id == id).values(needed=patch.needed).returning(Shift.id)
+    )
+    db.commit()
+    if changed is None:
+        raise HTTPException(404, "No such shift")

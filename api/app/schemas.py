@@ -94,6 +94,10 @@ class ShiftOut(Out):
     assigned: list[AssignedOut]
 
 
+class ShiftPatch(In):
+    needed: int = Field(ge=0, le=20)
+
+
 class AssignIn(In):
     shift_id: int
     volunteer_id: int

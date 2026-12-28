@@ -33,14 +33,15 @@ flowchart LR
 tax-scheduler/
   api/
     app/{main,db,models,schemas,auth,events}.py
-    app/routers/{shifts,appointments,checkin,assignments,demo}.py
-    app/services/{booking,queue,solver,explain}.py
+    app/routers/{session,clinic,shifts,appointments,checkin,assignments,live,demo}.py
+    app/services/{booking,queue,ordering,roster,schedule,solver,checker,explain,demo}.py
     migrations/  tests/
   web/
     src/pages/{Week,CheckIn,Preparer,Home}.tsx
     src/{components,api,hooks}/
     e2e/
-  sim/{generate,clinic,policies,report}.py  params.yaml
+  sim/{generate,clinic,policies,report}.py  params.yaml  tests/
+  scripts/                     # race and load tests, README numbers, release check
   openapi.json                 # generated, used to create the typed client
   compose.yaml
 ```
@@ -58,6 +59,9 @@ Every repo also has `README.md`, `SPEC.md`, `ARCHITECTURE.md`, `Makefile`, `.env
 
 ```sql
 CREATE EXTENSION btree_gist;
+clinic(id = 1, timezone, policy)                          -- policy: FIRST_COME, CERT_AWARE
+station(id, name)
+schedule_job(id, status, created_at, result jsonb)
 volunteer(id, display_name, cert_level, can_review bool, max_hours, languages text[])
 availability(volunteer_id, during tstzrange, preference int)
 shift(id, during tstzrange, role, min_cert, needed)      -- role: GREETER, PREPARER, REVIEWER
@@ -66,13 +70,16 @@ appointment(id, station_id, guest_label, during tstzrange, complexity, language,
             status, version int,
             EXCLUDE USING gist (station_id WITH =, during WITH &&)
             WHERE (status <> 'CANCELLED'))
-queue_entry(id, guest_label, kind, needed_cert, language, arrived_at,
-            called_at, called_by, finished_at)
+queue_entry(id, appointment_id, guest_label, kind, needed_cert, language, arrived_at,
+            returned_at, called_at, called_by, finished_at)   -- one open guest per called_by
 ```
 ```text
 POST /appointments            201 | 409 {next_slots: [3]}
 PATCH /appointments/{id}      If-Match: version  | 412 when stale
-POST /queue/checkin           POST /queue/next   200 | 204 when nobody fits
+POST /queue/checkin           POST /queue/next   200 | 204 when nobody fits | 409 when busy
+POST /queue/{id}/finish       POST /queue/{id}/return   back to the front
+POST /assignments             204 | 409 with the rules it would break
+PATCH /shifts/{id}            change how many people a shift needs
 POST /schedule/solve          202 {job_id}       GET /schedule/jobs/{id}
 GET  /events                  server-sent events: queue, booking, schedule
 POST /demo/reset              loads the sample clinic
@@ -103,10 +110,10 @@ Report the paired difference in waits, with bootstrap intervals over days, plus 
 
 | Variable | Purpose | Who | Where it goes |
 |---|---|---|---|
-| `DATABASE_URL` | Postgres | Default from Compose | `.env` |
+| `DATABASE_URL` | Postgres | Default from Compose, port 22132 | `.env` |
 | `SESSION_SECRET` | Signs demo sessions | Generated | `.env` |
 | `DEMO_MODE` | Turns on sample data and nightly reset | Default `true` | `.env` |
-| `VITE_API_URL` | API address for the app | Default `http://localhost:8000` | `.env` |
+| `VITE_API_URL` | API address for the app | Default `http://localhost:22100`. `make demo` leaves it empty, since the API serves the app | `.env` |
 
 ## 8. Commands
 
@@ -116,7 +123,11 @@ Report the paired difference in waits, with bootstrap intervals over days, plus 
 | `make verify` | Lint, types, API tests on real Postgres, property tests, browser tests, axe |
 | `make demo` | Start everything with the sample clinic loaded |
 | `make race-test` | 100 parallel bookings, 20 rounds |
+| `make load-test` | 20 seconds of mixed traffic, then checks the database |
 | `make simulate` | Policy study and report |
+| `make dev` | API and web app on their own ports, reloading as you edit |
+| `make api` | Regenerate `openapi.json` and the typed client |
+| `make recording` | Remake the recording in the README |
 | `make release-check` | Fresh clone, full verify, README numbers against result files, AI assistance note, secrets scan |
 | `make clean-data` | List downloaded and rebuilt data with sizes, then delete it. Results and fixtures stay |
 
@@ -156,6 +167,6 @@ New work goes through these, so what already works keeps working.
 
 | To add | Do this | Keep stable |
 |---|---|---|
-| Queue policy | Add a function to `policies.py` and one to the API | Both use the same ordering code |
+| Queue policy | Add a line to `POLICIES` in `services/ordering.py`, then one in `sim/policies.py` | Both use the same ordering code |
 | Scheduling rule | Add to the solver and to the separate checker | Hard rules are never broken |
 | Screen | New page on the typed client | Keyboard and axe tests |

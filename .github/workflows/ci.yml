@@ -15,5 +15,16 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
       - run: make setup
       - run: make verify
+      - run: make race-test
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: browser-tests
+          path: web/test-results

@@ -1,0 +1,39 @@
+# Assumptions for the made-up clinic. None of these numbers come from a real site.
+# Change any of them, then run `make simulate`.
+
+timezone: America/New_York
+seed: 2027
+
+day:
+  opens: "09:00"
+  minutes: 360          # 9 in the morning to 3 in the afternoon
+  last_walk_in: 330     # minutes after opening; the door closes half an hour early
+
+preparers:
+  BASIC: 3
+  ADVANCED: 2
+
+appointments:
+  slot_minutes: 60
+  per_slot: 3
+  slots: 6
+  no_show: 0.18
+  arrive_early_mean: 5  # minutes
+  arrive_early_sd: 8
+
+walk_ins:
+  mean: 16              # per day
+  waves:                # shares add up to 1
+    door: {share: 0.4, mean_delay: 15}          # the line when the doors open
+    midday: {share: 0.3, center: 180, sd: 20}
+    any_time: {share: 0.3}
+
+returns:
+  complex_share: 0.30   # needs an Advanced preparer
+  service_minutes:      # time with the preparer, drawn from a log-normal
+    SIMPLE: {mean: 40, cv: 0.4}
+    COMPLEX: {mean: 70, cv: 0.4}
+
+study:
+  days: 200
+  resamples: 2000       # bootstrap draws over days
