@@ -3,6 +3,19 @@
 **How much waiting does a certification-aware queue save at a free tax clinic, compared with first come, first served?**
 
 <!-- numbers -->
+**Answer, in this model:** complex returns wait less, but some simple ones wait longer. Over 200 simulated days, sending complex returns to Advanced preparers first made these differences to waits, with 95% intervals:
+
+| Guests | Median wait | 90th percentile wait |
+|---|---|---|
+| Complex returns | 5.8 minutes shorter (3.4 to 8.0) | 6.7 minutes shorter (2.2 to 12.4) |
+| Simple returns | no clear change (0.0 to 0.0 minutes saved) | 4.8 minutes longer (2.4 to 7.4) |
+| Everyone | no clear change (-0.8 to 0.1 minutes saved) | no clear change (-0.4 to 3.7 minutes saved) |
+
+Three numbers:
+
+- **5.8 minutes** off the median wait for complex returns, which was 43.2 minutes under first come, first served.
+- **3.4 more guests a day** with overbooking, which made the median wait 8.8 minutes longer (7.9 to 10.3) for everyone.
+- **20 of 20 races** between 100 parallel requests for one slot ended with exactly one booking.
 <!-- /numbers -->
 
 The app behind it schedules volunteers, books appointments and runs the check-in queue. Every record in it is made up, and guests are only ever a number.

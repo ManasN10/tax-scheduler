@@ -27,9 +27,12 @@ def answer() -> str:
     first = study["policies"]["first_come"]
     more = over["day"]["guests_per_day"]["value"] - first["day"]["guests_per_day"]["value"]
     median = first["wait"]["complex"]["median"]["value"]
+    helped, hurt = saved["complex"]["median"]["low"] > 0, saved["simple"]["p90"]["high"] < 0
+    gist = "complex returns wait less" if helped else "complex returns wait about as long"
+    gist += ", but some simple ones wait longer" if hurt else ""
     return "\n".join(
         [
-            f"**Answer, in this model:** it moves the wait more than it removes it. Over "
+            f"**Answer, in this model:** {gist}. Over "
             f"{study['days']} simulated days, sending complex returns to Advanced preparers first "
             f"made these differences to waits, with 95% intervals:",
             "",
