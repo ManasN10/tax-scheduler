@@ -15,3 +15,7 @@ Each row names the command that produced it. The files in `docs/results/` also r
 ## Load test
 
 `make load-test` runs 20 seconds of mixed traffic from 10 desks and 10 preparers who never pause. Numbers are in `results/load.json`: no server errors, no double bookings, and no guest called twice. It ran on a shared 4-core cloud machine, so response times are rough.
+
+## Release check
+
+`make release-check` passed on December 28, 2026 at commit `e5b70a7`: fresh clone, setup, 55 API and simulator tests, 13 browser tests, and the demo. No secrets or personal paths were found in any commit. All rows above were last checked at that commit.
