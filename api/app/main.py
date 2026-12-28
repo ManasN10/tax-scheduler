@@ -9,11 +9,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.events import hub
-from app.routers import appointments, checkin, clinic, live, session
+from app.routers import appointments, assignments, checkin, clinic, live, session, shifts
+from app.services.schedule import fail_unfinished_jobs
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    fail_unfinished_jobs()
     jobs = [asyncio.create_task(hub.listen())]
     yield
     for job in jobs:
@@ -33,7 +35,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-for module in (session, clinic, appointments, checkin, live):
+for module in (session, clinic, shifts, assignments, appointments, checkin, live):
     app.include_router(module.router)
 
 
