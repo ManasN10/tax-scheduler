@@ -19,4 +19,4 @@ To resume: run `make setup`, then continue at the first unchecked box.
   - [ ] Owner tries the screens and reviews the code
   - [ ] Tag `v1.0.0` and make the repo public
 
-All building finished in about 45 minutes, against an estimate of 1.25 to 1.5 hours.
+All building finished in about 35 minutes, against an estimate of 1.25 to 1.5 hours.
