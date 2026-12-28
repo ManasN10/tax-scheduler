@@ -106,6 +106,7 @@ button.quiet {
 }
 label {
   display: grid;
+  min-width: 0;
   gap: 0.25rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -434,6 +435,7 @@ main {
 .desk > section,
 .table > section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 .board {

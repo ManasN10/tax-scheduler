@@ -56,7 +56,15 @@ def main() -> int:
     print("None found.")
 
     # Settings from this folder's .env must not reach the copy.
-    skip = {"DATABASE_URL", "SESSION_SECRET", "VITE_API_URL", "MAKEFLAGS", "MAKELEVEL", "MFLAGS"}
+    skip = {
+        "DATABASE_URL",
+        "SESSION_SECRET",
+        "VITE_API_URL",
+        "MAKEFLAGS",
+        "MAKELEVEL",
+        "MFLAGS",
+        "VIRTUAL_ENV",
+    }
     env = {k: v for k, v in os.environ.items() if k not in skip}
     with tempfile.TemporaryDirectory(prefix="tax-scheduler-") as folder:
         step("Fresh clone")

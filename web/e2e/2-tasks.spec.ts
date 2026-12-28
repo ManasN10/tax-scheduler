@@ -151,3 +151,20 @@ test("a slot taken by someone else offers three open ones", async ({ page, brows
   await offers.first().getByRole("button").click();
   await expect(said(page)).toContainText("is booked at");
 });
+
+test("no screen scrolls sideways on a phone", async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await request.post("/demo/reset");
+  await page.goto("/");
+  await button(page, "Load the sample clinic").click();
+  await expect(page.getByRole("heading", { name: "Volunteer week" })).toBeVisible();
+  for (const [path, heading] of [
+    ["/", "Who should"],
+    ["/week", "Volunteer week"],
+    ["/check-in", "Check-in"],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(390);
+  }
+});
