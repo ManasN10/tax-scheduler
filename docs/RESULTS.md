@@ -8,3 +8,10 @@ Each row names the command that produced it. The files in `docs/results/` also r
 | AC5 | Pass | 50 parallel "next" requests for 30 guests: 30 different guests, 20 empty replies | `make test`, `api/tests/test_queue.py` |
 | AC2 | Pass | 500 random clinics: no schedule breaks a rule in the separate checker. When the solver says none exists, an exhaustive search agrees | `make test`, `api/tests/test_solver.py` |
 | AC3 | Pass | 10 of 10 impossible clinics name the rules in conflict | `make test`, `api/tests/test_solver.py` |
+| AC4 | Pass | Median and 90th percentile waits with 95% intervals for three policies, on the same 200 days | `make simulate`, `POLICY_REPORT.md`, `results/policy.json` |
+| AC6 | Pass | Each main task done with the keyboard alone. The axe scan finds nothing on 9 screens and dialogs | `make e2e`, `web/e2e/2-tasks.spec.ts` and `3-accessibility.spec.ts` |
+| AC7 | Pass | One click from an empty database to the sample clinic | `make e2e`, `web/e2e/1-first-visit.spec.ts` |
+
+## Load test
+
+`make load-test` runs 20 seconds of mixed traffic from 10 desks and 10 preparers who never pause. Numbers are in `results/load.json`: no server errors, no double bookings, and no guest called twice. It ran on a shared 4-core cloud machine, so response times are rough.

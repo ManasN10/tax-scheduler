@@ -1,0 +1,273 @@
+{
+  "made_by": {
+    "command": "make simulate",
+    "commit": "ce98ed5",
+    "date": "2026-12-28"
+  },
+  "days": 200,
+  "names": {
+    "first_come": "First come, first served",
+    "cert_aware": "Certification-aware",
+    "cert_aware_overbook": "Certification-aware, plus overbooking"
+  },
+  "assumptions": [
+    "The clinic is open 6 hours, with 3 Basic and 2 Advanced preparers. Everyone who gets in is seen, even after closing.",
+    "18 appointments a day, 3 at a time every 60 minutes. 18% don't show up.",
+    "About 16 walk-ins a day: 40% soon after the doors open, 30% around midday, and the rest at any time.",
+    "30% of returns are complex and need an Advanced preparer.",
+    "A simple return takes 40 minutes on average and a complex one 70, with a wide spread.",
+    "Overbooking adds 4 appointments a day, enough to replace the expected no-shows.",
+    "Appointments and walk-ins share one queue, and a wait starts at check-in.",
+    "The quality review after preparation isn't modeled."
+  ],
+  "policies": {
+    "first_come": {
+      "wait": {
+        "everyone": {
+          "median": {
+            "value": 6.0,
+            "low": 2.4,
+            "high": 8.9
+          },
+          "p90": {
+            "value": 73.1,
+            "low": 65.7,
+            "high": 80.6
+          }
+        },
+        "simple": {
+          "median": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "p90": {
+            "value": 36.5,
+            "low": 33.2,
+            "high": 40.8
+          }
+        },
+        "complex": {
+          "median": {
+            "value": 43.2,
+            "low": 37.9,
+            "high": 48.2
+          },
+          "p90": {
+            "value": 131.1,
+            "low": 117.8,
+            "high": 146.2
+          }
+        }
+      },
+      "saved": {},
+      "day": {
+        "guests_per_day": {
+          "value": 30.9,
+          "low": 30.3,
+          "high": 31.5
+        },
+        "idle_minutes": {
+          "value": 624.5,
+          "low": 593.2,
+          "high": 655.9
+        },
+        "overrun_minutes": {
+          "value": 68.1,
+          "low": 58.8,
+          "high": 77.4
+        }
+      }
+    },
+    "cert_aware": {
+      "wait": {
+        "everyone": {
+          "median": {
+            "value": 6.3,
+            "low": 3.0,
+            "high": 9.2
+          },
+          "p90": {
+            "value": 72.2,
+            "low": 64.0,
+            "high": 78.7
+          }
+        },
+        "simple": {
+          "median": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "p90": {
+            "value": 41.3,
+            "low": 35.8,
+            "high": 47.1
+          }
+        },
+        "complex": {
+          "median": {
+            "value": 37.4,
+            "low": 32.8,
+            "high": 42.3
+          },
+          "p90": {
+            "value": 124.4,
+            "low": 110.9,
+            "high": 139.7
+          }
+        }
+      },
+      "saved": {
+        "everyone": {
+          "median": {
+            "value": -0.3,
+            "low": -0.8,
+            "high": 0.1
+          },
+          "p90": {
+            "value": 0.9,
+            "low": -0.4,
+            "high": 3.7
+          }
+        },
+        "simple": {
+          "median": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "p90": {
+            "value": -4.8,
+            "low": -7.4,
+            "high": -2.4
+          }
+        },
+        "complex": {
+          "median": {
+            "value": 5.8,
+            "low": 3.4,
+            "high": 8.0
+          },
+          "p90": {
+            "value": 6.7,
+            "low": 2.2,
+            "high": 12.4
+          }
+        }
+      },
+      "day": {
+        "guests_per_day": {
+          "value": 30.9,
+          "low": 30.3,
+          "high": 31.5
+        },
+        "idle_minutes": {
+          "value": 604.2,
+          "low": 571.5,
+          "high": 636.9
+        },
+        "overrun_minutes": {
+          "value": 64.1,
+          "low": 55.0,
+          "high": 73.2
+        }
+      }
+    },
+    "cert_aware_overbook": {
+      "wait": {
+        "everyone": {
+          "median": {
+            "value": 14.9,
+            "low": 11.9,
+            "high": 17.7
+          },
+          "p90": {
+            "value": 85.8,
+            "low": 78.2,
+            "high": 93.8
+          }
+        },
+        "simple": {
+          "median": {
+            "value": 6.2,
+            "low": 2.9,
+            "high": 9.7
+          },
+          "p90": {
+            "value": 54.0,
+            "low": 47.1,
+            "high": 60.1
+          }
+        },
+        "complex": {
+          "median": {
+            "value": 45.8,
+            "low": 41.4,
+            "high": 52.1
+          },
+          "p90": {
+            "value": 145.4,
+            "low": 133.4,
+            "high": 158.4
+          }
+        }
+      },
+      "saved": {
+        "everyone": {
+          "median": {
+            "value": -8.8,
+            "low": -10.3,
+            "high": -7.9
+          },
+          "p90": {
+            "value": -12.7,
+            "low": -16.7,
+            "high": -9.1
+          }
+        },
+        "simple": {
+          "median": {
+            "value": -6.2,
+            "low": -9.7,
+            "high": -2.9
+          },
+          "p90": {
+            "value": -17.5,
+            "low": -20.7,
+            "high": -13.6
+          }
+        },
+        "complex": {
+          "median": {
+            "value": -2.6,
+            "low": -6.4,
+            "high": -0.1
+          },
+          "p90": {
+            "value": -14.3,
+            "low": -22.0,
+            "high": -6.8
+          }
+        }
+      },
+      "day": {
+        "guests_per_day": {
+          "value": 34.3,
+          "low": 33.6,
+          "high": 34.9
+        },
+        "idle_minutes": {
+          "value": 546.6,
+          "low": 513.3,
+          "high": 579.8
+        },
+        "overrun_minutes": {
+          "value": 85.1,
+          "low": 74.5,
+          "high": 95.2
+        }
+      }
+    }
+  }
+}

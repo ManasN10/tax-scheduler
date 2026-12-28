@@ -1,0 +1,17 @@
+{
+  "made_by": {
+    "command": "make load-test",
+    "commit": "ce98ed5",
+    "date": "2026-12-28"
+  },
+  "seconds": 20,
+  "people": 20,
+  "requests": 3633,
+  "requests_per_second": 182,
+  "p50_ms": 108.1,
+  "p95_ms": 147.8,
+  "server_errors": 0,
+  "double_bookings": 0,
+  "guests_called_twice": 0,
+  "preparers_with_two_guests": 0
+}
