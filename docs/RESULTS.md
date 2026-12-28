@@ -18,4 +18,4 @@ Each row names the command that produced it. The files in `docs/results/` also r
 
 ## Release check
 
-`make release-check` passed on December 28, 2026 at commit `6cceeed`: fresh clone, setup, 55 API and simulator tests, 13 browser tests, and the demo. No secrets or personal paths were found in any commit. All rows above were last checked at that commit.
+`make release-check` passed on December 28, 2026 at commit `6cceeed`: fresh clone, setup, 55 API and simulator tests, 14 browser tests, and the demo. No secrets or personal paths were found in any commit. All rows above were last checked at that commit.

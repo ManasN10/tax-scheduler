@@ -38,11 +38,12 @@ export function Week() {
     setChoice(null);
     try {
       await work();
+      await refresh();
       good(done);
     } catch (e) {
       bad(e);
+      await refresh();
     }
-    await refresh();
   }
   const assign = (volunteer: Volunteer, to: Shift, from?: Shift) =>
     attempt(
@@ -80,6 +81,7 @@ export function Week() {
         const job = await ok(api.GET("/schedule/jobs/{id}", { params: { path: { id: job_id } } }));
         if (job.status === "FAILED") throw new Error("The solver stopped. Try again.");
         if (job.status === "DONE" && job.result) {
+          await refresh();
           report(job.result);
           break;
         }
@@ -89,7 +91,6 @@ export function Week() {
       bad(e);
     }
     setSolving(false);
-    await refresh();
   }
   function report(result: ScheduleResult) {
     if (result.solved)

@@ -104,7 +104,10 @@ export function CheckIn() {
   async function attempt(work: () => Promise<string>, retry?: (slot: Slot) => void) {
     setOpen(null);
     try {
-      good(await work());
+      const done = await work();
+      // Redraw before saying it's done, so the next click can't hit a button that's about to go.
+      await refresh();
+      good(done);
     } catch (e) {
       const slots =
         e instanceof ApiError && e.status === 409
@@ -114,8 +117,8 @@ export function CheckIn() {
       else if (e instanceof ApiError && e.status === 412)
         bad(`${e.message}. The board now shows the latest version.`);
       else bad(e);
+      await refresh();
     }
-    await refresh();
   }
   const book = (stationId: number, start: string) =>
     void attempt(

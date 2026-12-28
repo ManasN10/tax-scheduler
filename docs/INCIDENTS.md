@@ -41,3 +41,11 @@ Real failures found while building, and the test that now catches each one.
 **Fix.** Each scan first waits for that screen's own heading.
 
 **Caught by.** `make release-check`. The scan then passed 8 times in a row.
+
+## 6. A click could vanish right after a change
+
+**What happened.** The check-in screen announced "Guest 23 moved" before it had redrawn the board. A click in that gap could land on a button that was about to disappear, so nothing happened. One browser test failed this way on GitHub's slower machine after passing everywhere else.
+
+**Fix.** All three screens now redraw first and announce second.
+
+**Caught by.** "the board is up to date by the time a move is announced" in `web/e2e/2-tasks.spec.ts`, which slows the connection down. It fails on the old code.

@@ -27,11 +27,13 @@ export function Preparer() {
   async function run(work: () => Promise<string>) {
     setBusy(true);
     try {
-      good(await work());
+      const done = await work();
+      await cache.invalidateQueries({ queryKey: ["queue"] });
+      good(done);
     } catch (e) {
       bad(e);
+      await cache.invalidateQueries({ queryKey: ["queue"] });
     }
-    await cache.invalidateQueries({ queryKey: ["queue"] });
     setBusy(false);
   }
   const next = () =>

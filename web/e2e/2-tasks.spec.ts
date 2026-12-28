@@ -168,3 +168,28 @@ test("no screen scrolls sideways on a phone", async ({ page, request }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(390);
   }
 });
+
+test("the board is up to date by the time a move is announced", async ({ page, request }) => {
+  await request.post("/demo/reset");
+  // A slow connection: a click during the redraw would land on a button that's about to vanish.
+  await page.route(/\/appointments\?/, async (route) => {
+    await new Promise((wait) => setTimeout(wait, 800));
+    await route.continue();
+  });
+  await page.goto("/");
+  await button(page, "Check-in: book and greet").click();
+  const guest = page
+    .getByRole("table")
+    .getByRole("button", { name: /^Guest/ })
+    .first();
+  const label = /Guest \d+/.exec(await guest.innerText())?.[0] ?? "";
+  await guest.click();
+  const times = page.getByRole("dialog").getByLabel("Move to");
+  const last = (await times.locator("option").last().innerText()).trim();
+  await times.selectOption({ label: last });
+  await page.getByRole("dialog").getByRole("button", { name: "Move" }).click();
+  await expect(said(page)).toContainText(`${label} moved to`);
+  const time = last.split(",")[0] ?? "";
+  const row = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: time }) });
+  expect(await row.getByRole("button", { name: label, exact: false }).count()).toBe(1);
+});
