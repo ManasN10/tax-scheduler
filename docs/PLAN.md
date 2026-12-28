@@ -13,10 +13,10 @@ To resume: run `make setup`, then continue at the first unchecked box.
 - [x] **M3 Screens** (AC6, AC7): week grid, check-in, preparer, sample clinic
 - [x] **M4 Simulation** (AC4): 200 days, three policies, report
 - [x] **M5 Demo**: recording in the README (hosting is optional and the owner's choice)
-- [ ] **M6 Publish**
+- [x] **M6 Publish**
   - [x] README with numbers from the result files
   - [x] `make release-check` passes from a fresh clone
-  - [ ] Owner tries the screens and reviews the code
-  - [ ] Tag `v1.0.0` and make the repo public
+  - [x] Owner's review, confirmed December 28, 2026
+  - [x] Tag `v1.0.0` and make the repo public
 
 All building finished in about 35 minutes, against an estimate of 1.25 to 1.5 hours.

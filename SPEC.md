@@ -97,9 +97,9 @@ These are estimates made before building. They leave out pauses for usage limits
 | Overlap rule in Postgres | Added the `btree_gist` extension | The rule mixes an equality and a range, and needs it |
 | Drag and drop week grid | Every drag also has a menu action | Drag alone can't be done by keyboard |
 
-## 9. Decisions open to the owner
+## 9. Decisions settled
 
-- **Service times.** Default: assumptions based on return complexity, all editable. If you have rough averages from your own site (no client records), they'd make the study more credible. Needed by M4.
+- **Service times.** Version 1.0.0 uses assumptions based on return complexity: 40 minutes on average for a simple return and 70 for a complex one. They aren't measurements. Anyone can change them in `sim/params.yaml`.
 
 ## 10. Later versions
 
